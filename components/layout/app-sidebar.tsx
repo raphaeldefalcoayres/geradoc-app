@@ -1,15 +1,11 @@
 "use client";
 
 import { cn } from "@/lib/utils/cn";
-import { FileText, History, LayoutDashboard, PlusCircle } from "lucide-react";
+import { FileText, PlusCircle } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-const navItems = [
-  { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
-  { href: "/templates", label: "Templates", icon: FileText },
-  { href: "/documents", label: "Documentos", icon: History },
-];
+import { appNavItems } from "./app-nav-items";
 
 export function AppSidebar() {
   const pathname = usePathname();
@@ -28,7 +24,7 @@ export function AppSidebar() {
       </div>
 
       <nav className="flex-1 p-4 space-y-1">
-        {navItems.map((item) => {
+        {appNavItems.map((item) => {
           const Icon = item.icon;
           const isActive =
             pathname === item.href || pathname.startsWith(item.href + "/");
@@ -37,7 +33,7 @@ export function AppSidebar() {
               key={item.href}
               href={item.href}
               className={cn(
-                "flex items-center gap-3 px-3 py-2.5 rounded-lg font-body text-sm font-medium transition-all duration-[150ms] ease-out",
+                "flex items-center gap-3 px-3 py-2.5 rounded-lg font-body text-sm font-medium transition-all duration-150 ease-out",
                 isActive
                   ? "bg-accent text-white shadow-sm"
                   : "text-text-secondary hover:text-text-primary hover:bg-surface-3",
@@ -53,7 +49,7 @@ export function AppSidebar() {
       <div className="p-4 border-t border-border">
         <Link
           href="/templates"
-          className="flex items-center gap-2 px-3 py-2.5 rounded-btn bg-linear-to-b from-primary to-black text-white text-sm font-semibold font-body shadow-btn hover:-translate-y-px hover:shadow-btn-hover transition-all duration-[220ms] justify-center"
+          className="flex items-center gap-2 px-3 py-2.5 rounded-btn bg-linear-to-b from-primary to-black text-white text-sm font-semibold font-body shadow-btn hover:-translate-y-px hover:shadow-btn-hover transition-all duration-220 justify-center"
         >
           <PlusCircle className="w-4 h-4" strokeWidth={1.5} />
           Novo Documento
